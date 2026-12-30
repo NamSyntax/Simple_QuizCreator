@@ -101,7 +101,7 @@ test('preview legacy imports, deduplicate, detect conflict and export both forma
     const blob = await downloaded;
     const data = await readFile(await blob.path(), 'utf8');
     if (blob.suggestedFilename() === 'dupes.txt')
-      expect(data.replaceAll('\r', '')).toEqual('2\n' + row + 'When?\nSoon\nLate\nA\n');
+      expect(data).toEqual('2\n' + row + 'When?\nSoon\nLate\nA\n');
     else expect(JSON.parse(data).questions.length).toEqual(2);
   }
 });

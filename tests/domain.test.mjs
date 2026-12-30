@@ -21,6 +21,7 @@ const [q] = deck.questions;
 test('preserve original records, with BOM and Windows line endings', () => {
   assert.deepEqual(parse('\uFEFF' + fixture.replaceAll('\n', '\r\n'), 'field-notes.txt'), deck);
   assert.deepEqual(parse(toLegacy(deck), 'field-notes.txt'), deck);
+  assert.equal(toLegacy(deck), fixture);
   assert.equal(deck.questions[0].answer, 1);
   assert.equal(deck.title, 'field notes');
   assert.equal(parse('0\n', 'empty').questions.length, 0);

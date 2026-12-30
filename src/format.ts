@@ -208,11 +208,12 @@ export function toJson({ title, questions }: Deck) {
 export function toLegacy({ questions }: Deck) {
   if (questions.some((q) => q.choices.length !== 2))
     throw new Error('Legacy files require exactly two choices per question.');
+  // The original C++ getline reader on Linux keeps a trailing carriage return in the key.
   return (
     [
       String(questions.length),
       ...questions.flatMap((q) => [q.prompt, ...q.choices, letter(q.answer)]),
-    ].join('\r\n') + '\r\n'
+    ].join('\n') + '\n'
   );
 }
 
