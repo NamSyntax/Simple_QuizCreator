@@ -1,0 +1,6 @@
+target/
+dist/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+docs/architecture.*
