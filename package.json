@@ -1,0 +1,37 @@
+{
+  "name": "flipmark",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && cargo build --locked --release",
+    "start": "cargo run --release --locked",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint": "pnpm check && cargo clippy --locked --all-targets -- -D warnings",
+    "format": "prettier --write . && cargo fmt",
+    "test": "node --test tests/*.test.mjs && cargo test --locked",
+    "e2e": "playwright test",
+    "verify": "pnpm build && prettier --check . && cargo fmt --check && pnpm lint && pnpm test && pnpm e2e",
+    "package": "pnpm build && bash scripts/package.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "6.0.1",
+    "@lucide/svelte": "1.96.0",
+    "svelte": "5.63.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@sveltejs/ts-content-mapper": "0.2.2",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "4.2.0",
+    "svelte-check": "4.8.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
